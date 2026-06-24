@@ -1,0 +1,163 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-display: "Bebas Neue", "Impact", sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-telugu: "Noto Sans Telugu", sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-ember: var(--ember);
+  --color-flame: var(--flame);
+  --color-amber-glow: var(--amber-glow);
+  --color-charcoal: var(--charcoal);
+  --color-ash: var(--ash);
+}
+
+:root {
+  --radius: 0.625rem;
+
+  /* Flaming Bites — charcoal & ember */
+  --background: oklch(0.13 0.02 40);
+  --foreground: oklch(0.96 0.02 80);
+
+  --charcoal: oklch(0.10 0.015 40);
+  --ash: oklch(0.22 0.02 40);
+  --flame: oklch(0.68 0.22 35);        /* fiery orange */
+  --ember: oklch(0.58 0.24 25);        /* deep red-orange */
+  --amber-glow: oklch(0.82 0.17 75);   /* amber */
+
+  --card: oklch(0.17 0.02 40);
+  --card-foreground: oklch(0.96 0.02 80);
+  --popover: oklch(0.17 0.02 40);
+  --popover-foreground: oklch(0.96 0.02 80);
+
+  --primary: var(--flame);
+  --primary-foreground: oklch(0.10 0.015 40);
+  --secondary: oklch(0.22 0.02 40);
+  --secondary-foreground: oklch(0.96 0.02 80);
+  --muted: oklch(0.22 0.02 40);
+  --muted-foreground: oklch(0.72 0.03 70);
+  --accent: var(--amber-glow);
+  --accent-foreground: oklch(0.10 0.015 40);
+  --destructive: oklch(0.6 0.24 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.28 0.03 40);
+  --input: oklch(0.28 0.03 40);
+  --ring: var(--flame);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html, body { background-color: var(--color-background); color: var(--color-foreground); }
+  body { font-family: var(--font-body); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: 0.02em; }
+}
+
+@layer utilities {
+  .font-display { font-family: var(--font-display); }
+  .font-telugu { font-family: var(--font-telugu); }
+
+  .text-flame-gradient {
+    background: linear-gradient(180deg, #ffe48a 0%, #ff9a3c 35%, #ff4e2b 70%, #c41a0e 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 40px rgba(255, 120, 40, 0.35);
+  }
+
+  .glow-ember {
+    box-shadow:
+      0 0 0 1px rgba(255, 140, 50, 0.35),
+      0 10px 40px -10px rgba(255, 90, 30, 0.55),
+      0 0 80px -20px rgba(255, 60, 20, 0.4);
+  }
+
+  .bg-charcoal-grad {
+    background:
+      radial-gradient(ellipse at top, rgba(255, 90, 30, 0.18), transparent 55%),
+      radial-gradient(ellipse at bottom, rgba(200, 40, 10, 0.12), transparent 60%),
+      var(--color-background);
+  }
+
+  .border-ember { border-color: rgba(255, 130, 50, 0.4); }
+
+  .card-sizzle {
+    transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+  }
+  .card-sizzle:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow:
+      0 0 0 1px rgba(255, 140, 50, 0.5),
+      0 25px 60px -20px rgba(255, 80, 20, 0.55),
+      0 0 80px -10px rgba(255, 60, 20, 0.35);
+    border-color: rgba(255, 140, 50, 0.7);
+  }
+
+  @keyframes pulse-ember {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 110, 30, 0.55), 0 10px 30px -10px rgba(255, 80, 20, 0.5); }
+    50%      { box-shadow: 0 0 0 8px rgba(255, 110, 30, 0),    0 15px 50px -10px rgba(255, 80, 20, 0.7); }
+  }
+  .btn-ember { animation: pulse-ember 2.2s ease-in-out infinite; }
+
+  @keyframes flicker {
+    0%, 100% { opacity: .85; transform: translateY(0) scale(1); }
+    25% { opacity: 1; transform: translateY(-2px) scale(1.03); }
+    50% { opacity: .75; transform: translateY(1px) scale(.98); }
+    75% { opacity: .95; transform: translateY(-1px) scale(1.02); }
+  }
+  .flicker { animation: flicker 2.5s ease-in-out infinite; }
+
+  @keyframes smoke-rise {
+    0%   { transform: translateY(0) scale(1);    opacity: 0; }
+    20%  { opacity: .35; }
+    100% { transform: translateY(-220px) scale(1.8); opacity: 0; }
+  }
+  .smoke { animation: smoke-rise 7s ease-in infinite; }
+
+  @keyframes ember-rise {
+    0%   { transform: translateY(0) translateX(0);     opacity: 0; }
+    10%  { opacity: 1; }
+    100% { transform: translateY(-110vh) translateX(var(--drift, 30px)); opacity: 0; }
+  }
+  .ember-particle { animation: ember-rise var(--dur, 9s) linear infinite; }
+
+  @keyframes heat-shimmer {
+    0%, 100% { filter: hue-rotate(0) brightness(1); }
+    50%      { filter: hue-rotate(-6deg) brightness(1.05); }
+  }
+  .heat-shimmer { animation: heat-shimmer 6s ease-in-out infinite; }
+
+  @keyframes reveal {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .reveal { animation: reveal .9s ease-out both; }
+}
